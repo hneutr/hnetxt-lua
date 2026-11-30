@@ -449,5 +449,43 @@ return function ()
                 --]]
             },
         },
+        clock = {
+            --    00 - 2:30  : midnight
+            --  2:30 - 4:30  : deadnight
+            --  4:30 - 5:30  : predawn
+            --  5:30 - 06    : dawn
+            --    06 - 09    : morning
+            --    09 - 12    : midmorning
+            --    12 - 14:30 : noon
+            -- 14:30 - 17:30 : afternoon
+            -- 17:30 - 18    : sunset
+            --    18 - 20    : dusk
+            --    20 - 21    : dark
+            --    21 - 00    : night
+            {"󱑊 ", {"00", "12am", "Midnight",             "(night)"}},
+            {"󱐿 ", {"01", "1am",  "midnight",             "(night)"}},
+            {"󱑀 ", {"02", "2am",  "midnight → deadnight", "(night)"}},
+            {"󱑁 ", {"03", "3am",  "deadnight",            "(wee)"}},
+            {"󱑂 ", {"04", "4am",  "deadnight → predawn",  "(wee)"}},
+            {"󱑃 ", {"05", "5am",  "predawn → dawn",       "(wee)"}},
+            {"󱑄 ", {"06", "6am",  "morning",              "(morning)"}},
+            {"󱑑 ", {"07", "7am",  "morning",              "(morning)"}},
+            {"󱑒 ", {"08", "8am",  "morning",              "(morning)"}},
+            {"󱑓 ", {"09", "9am",  "midmorning",           "(morning)"}},
+            {"󱑔 ", {"10", "10am", "midmorning",           "(morning)"}},
+            {"󱑕 ", {"11", "11am", "midmorning",           "(morning)"}},
+            {"󱑖 ", {"12", "12pm", "Noon",                 "(day)"}},
+            {"󱑋 ", {"13", "1pm",  "noon",                 "(day)"}},
+            {"󱑌 ", {"14", "2pm",  "noon → afternoon",     "(day)"}},
+            {"󱑍 ", {"15", "3pm",  "afternoon",            "(day)"}},
+            {"󱑎 ", {"16", "4pm",  "afternoon",            "(day)"}},
+            {"󱑏 ", {"17", "5pm",  "afternoon → sunset",   "(day)"}},
+            {"󱑐 ", {"18", "6pm",  "dusk",                 "(evening)"}},
+            {"󱑅 ", {"19", "7pm",  "dusk",                 "(evening)"}},
+            {"󱑆 ", {"20", "8pm",  "dark",                 "(evening)"}},
+            {"󱑇 ", {"21", "9pm",  "night",                "(night)"}},
+            {"󱑈 ", {"22", "10pm", "night",                "(night)"}},
+            {"󱑉 ", {"23", "11pm", "night",                "(night)"}},
+        },
     }
 end
