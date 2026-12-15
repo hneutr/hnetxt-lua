@@ -21,15 +21,16 @@ ui.start()
 
 if not vim.g.htn_au_group then
     vim.g.htn_au_group = vim.api.nvim_create_augroup("htn_au_group", {clear = true})
-    
+
     List({
         {
             events = {'VimEnter', 'BufWinEnter', 'WinEnter'},
             callback = ui.enter,
         },
         {
-            events = {"BufModifiedSet"},
+            events = {"OptionSet"},
             callback = ui.change,
+            pattern = "modified",
         },
         {
             events = {'VimLeavePre', 'BufLeave', 'BufWinLeave', 'BufLeave'},
@@ -38,7 +39,11 @@ if not vim.g.htn_au_group then
     }):foreach(function(autocommand)
         vim.api.nvim_create_autocmd(
             autocommand.events,
-            {pattern = "*.md", group = vim.g.htn_au_group, callback = autocommand.callback}
+            {
+                pattern = autocommand.pattern or "*.md",
+                group = vim.g.htn_au_group,
+                callback = autocommand.callback,
+            }
         )
     end)
 end

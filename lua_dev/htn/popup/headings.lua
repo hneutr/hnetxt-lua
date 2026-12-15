@@ -332,8 +332,8 @@ end
 function Popup:get_autocmds()
     return List({
         {
-            event = "BufModifiedSet",
             opts = {
+                pattern = "modified",
                 buffer = self.source.buffer,
                 callback = function()
                     self:set_data("items", nil)
